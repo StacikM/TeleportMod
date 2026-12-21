@@ -14,3 +14,5 @@ F4 - Teleport into the Eye of the Universe campfire (it even puts on your spaces
 F5 - Fast/Not actual ending credits
 
 F6 - Load Eye Ending credits (warning! you can't get out of them until they are finished)
+
+It also has a cool main menu button menu incase you are scared of F keys
