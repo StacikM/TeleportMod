@@ -47,6 +47,7 @@ namespace TeleportAndScenes
             {
                 ModHelper.Events.Unity.FireInNUpdates(ForceSuitUp, 60);
             } else { /* we don't care */ }
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
         private void LoadCreditsScene()
@@ -76,6 +77,57 @@ namespace TeleportAndScenes
 
             // (isTrainingSuit, instantSuitUp, putOnHelmet)
             suit.SuitUp(false, true, true);
+        }
+
+        public override void SetupTitleMenu(ITitleMenuManager titleManager)
+        {
+            var testButton = titleManager.CreateTitleButton("TeleportMod", 1, true);
+            var popup = ModHelper.MenuHelper.PopupMenuManager.CreateTwoChoicePopup("Select Category", "Scenes", "Close");
+            var scenesPopup = ModHelper.MenuHelper.PopupMenuManager.CreateFourChoicePopup("Select Scene", "EOTU", "Fast Credits", "Eye Credits", "More");
+            var scenesPopup2 = ModHelper.MenuHelper.PopupMenuManager.CreateThreeChoicePopup("Select Scene", "Main Menu", "Solar System", "Cancel");
+            testButton.OnSubmitAction += () =>
+            {
+                popup.EnableMenu(true);
+
+                popup.OnPopupConfirm += () =>
+                {
+                    popup.EnableMenu(false);
+                    scenesPopup.EnableMenu(true);
+                    scenesPopup.OnPopupConfirm1 += () =>
+                    {
+                        LoadEyeScene();
+                    };
+                    scenesPopup.OnPopupConfirm2 += () =>
+                    {
+                        LoadCreditsScene();
+                    };
+                    scenesPopup.OnPopupConfirm3 += () =>
+                    {
+                        LoadEyeCreditsScene();
+                    };
+                    scenesPopup.OnPopupCancel += () =>
+                    {
+                        scenesPopup.EnableMenu(false);
+                        scenesPopup2.EnableMenu(true);
+                        scenesPopup2.OnPopupConfirm1 += () =>
+                        {
+                            LoadMainMenuScene();
+                        };
+                        scenesPopup2.OnPopupConfirm2 += () =>
+                        {
+                            LoadSolarSystemScene();
+                        };
+                        scenesPopup2.OnPopupCancel += () =>
+                        {
+                            scenesPopup2.EnableMenu(false);
+                        };
+                    };
+                };
+                popup.OnPopupCancel += () =>
+                {
+                    popup.EnableMenu(false);
+                };
+            };
         }
     }
 }
